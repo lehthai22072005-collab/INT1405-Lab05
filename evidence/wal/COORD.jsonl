@@ -1,0 +1,6 @@
+{"lsn": 1, "kind": "START", "at": 1798653953.5155025, "tx": "Tee30e49039", "delta": 100}
+{"lsn": 2, "kind": "DECISION", "at": 1798653953.8658133, "tx": "Tee30e49039", "decision": "COMMIT", "delta": 100}
+{"lsn": 3, "kind": "START", "at": 1798653954.3225417, "tx": "Ta05217247a", "delta": 100}
+{"lsn": 4, "kind": "DECISION", "at": 1798653955.4968486, "tx": "Ta05217247a", "decision": "ABORT", "delta": 100}
+{"lsn": 5, "kind": "START", "at": 1798653956.0065184, "tx": "T42cf67eb43", "delta": 100}
+{"lsn": 6, "kind": "DECISION", "at": 1798653956.6829078, "tx": "T42cf67eb43", "decision": "ABORT", "delta": 100}

@@ -1,0 +1,30 @@
+[COORD] START: Socket server sẵn sàng
+[P1] START: Socket server sẵn sàng
+[P2] START: Socket server sẵn sàng
+[P3] START: Socket server sẵn sàng
+[COORD] PREPARE: Tee30e49039: gửi VOTE_REQUEST đến P1, P2, P3
+[P1] VOTE_COMMIT: Tee30e49039: READY, giữ khóa và chờ quyết định
+[P2] VOTE_COMMIT: Tee30e49039: READY, giữ khóa và chờ quyết định
+[P3] VOTE_COMMIT: Tee30e49039: READY, giữ khóa và chờ quyết định
+[COORD] GLOBAL_COMMIT: Tee30e49039: quyết định đã fsync trước khi gửi mạng
+[P1] COMMIT: Tee30e49039: COMMIT, số dư 1100
+[P2] COMMIT: Tee30e49039: COMMIT, số dư 1100
+[P3] COMMIT: Tee30e49039: COMMIT, số dư 1100
+[COORD] PREPARE: Ta05217247a: gửi VOTE_REQUEST đến P1, P2, P3
+[P1] VOTE_COMMIT: Ta05217247a: READY, giữ khóa và chờ quyết định
+[P2] VOTE_COMMIT: Ta05217247a: READY, giữ khóa và chờ quyết định
+[P3] VOTE_ABORT: Ta05217247a: từ chối/khóa bận
+[COORD] GLOBAL_ABORT: Ta05217247a: quyết định đã fsync trước khi gửi mạng
+[P1] ABORT: Ta05217247a: ABORT, số dư 1100
+[P2] ABORT: Ta05217247a: ABORT, số dư 1100
+[COORD] PREPARE: T42cf67eb43: gửi VOTE_REQUEST đến P1, P2, P3
+[P1] VOTE_COMMIT: T42cf67eb43: READY, giữ khóa và chờ quyết định
+[P2] VOTE_COMMIT: T42cf67eb43: READY, giữ khóa và chờ quyết định
+[P3] VOTE_COMMIT: T42cf67eb43: READY, giữ khóa và chờ quyết định
+[COORD] CRASH_POINT: T42cf67eb43: tất cả READY, chưa ghi quyết định
+[COORD] START: Socket server sẵn sàng
+[COORD] RECOVERY: Đọc lại 5 bản ghi WAL
+[COORD] RECOVERY_ABORT: T42cf67eb43: chưa có quyết định bền vững → ABORT
+[P1] ABORT: T42cf67eb43: ABORT, số dư 1100
+[P2] ABORT: T42cf67eb43: ABORT, số dư 1100
+[P3] ABORT: T42cf67eb43: ABORT, số dư 1100

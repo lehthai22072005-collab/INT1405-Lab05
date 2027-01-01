@@ -1,0 +1,5 @@
+{"lsn": 1, "kind": "PREPARED", "at": 1798653953.768049, "tx": "Tee30e49039", "delta": 100}
+{"lsn": 2, "kind": "COMMIT", "at": 1798653954.05231, "tx": "Tee30e49039", "delta": 100, "balance": 1100}
+{"lsn": 3, "kind": "ABORT", "at": 1798653955.4089196, "tx": "Ta05217247a", "delta": 0, "balance": 1100}
+{"lsn": 4, "kind": "PREPARED", "at": 1798653956.2129245, "tx": "T42cf67eb43", "delta": 100}
+{"lsn": 5, "kind": "ABORT", "at": 1798653957.1457, "tx": "T42cf67eb43", "delta": 100, "balance": 1100}

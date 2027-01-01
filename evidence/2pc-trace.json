@@ -1,0 +1,1551 @@
+{
+  "commit": {
+    "ok": true,
+    "result": {
+      "acknowledgements": {
+        "P1": {
+          "ack": "COMMIT",
+          "idempotent": true
+        },
+        "P2": {
+          "ack": "COMMIT"
+        },
+        "P3": {
+          "ack": "COMMIT"
+        }
+      },
+      "decision": "COMMIT",
+      "tx": "Tee30e49039",
+      "votes": {
+        "P1": "COMMIT",
+        "P2": "COMMIT",
+        "P3": "COMMIT"
+      }
+    },
+    "state": {
+      "events": [
+        {
+          "actor": "COORD",
+          "at": 1798653953.155,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "P1",
+          "at": 1798653953.3006694,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "P2",
+          "at": 1798653953.406399,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "P3",
+          "at": 1798653953.49078,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "COORD",
+          "at": 1798653953.6334085,
+          "detail": {},
+          "kind": "PREPARE",
+          "message": "Tee30e49039: gửi VOTE_REQUEST đến P1, P2, P3"
+        },
+        {
+          "actor": "P1",
+          "at": 1798653953.7077463,
+          "detail": {},
+          "kind": "VOTE_COMMIT",
+          "message": "Tee30e49039: READY, giữ khóa và chờ quyết định"
+        },
+        {
+          "actor": "P2",
+          "at": 1798653953.766746,
+          "detail": {},
+          "kind": "VOTE_COMMIT",
+          "message": "Tee30e49039: READY, giữ khóa và chờ quyết định"
+        },
+        {
+          "actor": "P3",
+          "at": 1798653953.8653598,
+          "detail": {},
+          "kind": "VOTE_COMMIT",
+          "message": "Tee30e49039: READY, giữ khóa và chờ quyết định"
+        },
+        {
+          "actor": "COORD",
+          "at": 1798653953.9334683,
+          "detail": {},
+          "kind": "GLOBAL_COMMIT",
+          "message": "Tee30e49039: quyết định đã fsync trước khi gửi mạng"
+        },
+        {
+          "actor": "P1",
+          "at": 1798653953.9777265,
+          "detail": {},
+          "kind": "COMMIT",
+          "message": "Tee30e49039: COMMIT, số dư 1100"
+        },
+        {
+          "actor": "P2",
+          "at": 1798653954.0481315,
+          "detail": {},
+          "kind": "COMMIT",
+          "message": "Tee30e49039: COMMIT, số dư 1100"
+        },
+        {
+          "actor": "P3",
+          "at": 1798653954.136564,
+          "detail": {},
+          "kind": "COMMIT",
+          "message": "Tee30e49039: COMMIT, số dư 1100"
+        }
+      ],
+      "links": [
+        {
+          "label": "COMMIT",
+          "source": "COORD",
+          "target": "P1"
+        },
+        {
+          "label": "COMMIT",
+          "source": "COORD",
+          "target": "P2"
+        },
+        {
+          "label": "COMMIT",
+          "source": "COORD",
+          "target": "P3"
+        }
+      ],
+      "nodes": [
+        {
+          "detail": {
+            "abort_next": false,
+            "balance": 1000,
+            "role": "Coordinator",
+            "storage": "JSONL + flush + fsync",
+            "transactions": {
+              "Tee30e49039": {
+                "delta": 100,
+                "state": "COMMIT"
+              }
+            },
+            "wal": [
+              {
+                "at": 1798653953.5155025,
+                "delta": 100,
+                "kind": "START",
+                "lsn": 1,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653953.8658133,
+                "decision": "COMMIT",
+                "delta": 100,
+                "kind": "DECISION",
+                "lsn": 2,
+                "tx": "Tee30e49039"
+              }
+            ],
+            "wal_file": "/tmp/ptit-labs-audit/wal-run/d33f63431fb145fcb9313c2127acaf72/COORD.jsonl"
+          },
+          "id": "COORD",
+          "label": "COORD",
+          "online": true
+        },
+        {
+          "detail": {
+            "abort_next": false,
+            "balance": 1100,
+            "role": "Participant",
+            "storage": "JSONL + flush + fsync",
+            "transactions": {
+              "Tee30e49039": {
+                "delta": 100,
+                "state": "COMMIT"
+              }
+            },
+            "wal": [
+              {
+                "at": 1798653953.6379414,
+                "delta": 100,
+                "kind": "PREPARED",
+                "lsn": 1,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653953.9331667,
+                "balance": 1100,
+                "delta": 100,
+                "kind": "COMMIT",
+                "lsn": 2,
+                "tx": "Tee30e49039"
+              }
+            ],
+            "wal_file": "/tmp/ptit-labs-audit/wal-run/d33f63431fb145fcb9313c2127acaf72/P1.jsonl"
+          },
+          "id": "P1",
+          "label": "P1",
+          "online": true
+        },
+        {
+          "detail": {
+            "abort_next": false,
+            "balance": 1100,
+            "role": "Participant",
+            "storage": "JSONL + flush + fsync",
+            "transactions": {
+              "Tee30e49039": {
+                "delta": 100,
+                "state": "COMMIT"
+              }
+            },
+            "wal": [
+              {
+                "at": 1798653953.7092283,
+                "delta": 100,
+                "kind": "PREPARED",
+                "lsn": 1,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653953.9795828,
+                "balance": 1100,
+                "delta": 100,
+                "kind": "COMMIT",
+                "lsn": 2,
+                "tx": "Tee30e49039"
+              }
+            ],
+            "wal_file": "/tmp/ptit-labs-audit/wal-run/d33f63431fb145fcb9313c2127acaf72/P2.jsonl"
+          },
+          "id": "P2",
+          "label": "P2",
+          "online": true
+        },
+        {
+          "detail": {
+            "abort_next": false,
+            "balance": 1100,
+            "role": "Participant",
+            "storage": "JSONL + flush + fsync",
+            "transactions": {
+              "Tee30e49039": {
+                "delta": 100,
+                "state": "COMMIT"
+              }
+            },
+            "wal": [
+              {
+                "at": 1798653953.768049,
+                "delta": 100,
+                "kind": "PREPARED",
+                "lsn": 1,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653954.05231,
+                "balance": 1100,
+                "delta": 100,
+                "kind": "COMMIT",
+                "lsn": 2,
+                "tx": "Tee30e49039"
+              }
+            ],
+            "wal_file": "/tmp/ptit-labs-audit/wal-run/d33f63431fb145fcb9313c2127acaf72/P3.jsonl"
+          },
+          "id": "P3",
+          "label": "P3",
+          "online": true
+        }
+      ],
+      "result": {
+        "acknowledgements": {
+          "P1": {
+            "ack": "COMMIT",
+            "idempotent": true
+          },
+          "P2": {
+            "ack": "COMMIT"
+          },
+          "P3": {
+            "ack": "COMMIT"
+          }
+        },
+        "decision": "COMMIT",
+        "tx": "Tee30e49039",
+        "votes": {
+          "P1": "COMMIT",
+          "P2": "COMMIT",
+          "P3": "COMMIT"
+        }
+      }
+    }
+  },
+  "abort": {
+    "ok": true,
+    "result": {
+      "acknowledgements": {
+        "P1": {
+          "ack": "ABORT"
+        },
+        "P2": {
+          "ack": "ABORT"
+        },
+        "P3": {
+          "ack": "ABORT",
+          "idempotent": true
+        }
+      },
+      "decision": "ABORT",
+      "tx": "Ta05217247a",
+      "votes": {
+        "P1": "COMMIT",
+        "P2": "COMMIT",
+        "P3": "ABORT"
+      }
+    },
+    "state": {
+      "events": [
+        {
+          "actor": "COORD",
+          "at": 1798653953.155,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "P1",
+          "at": 1798653953.3006694,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "P2",
+          "at": 1798653953.406399,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "P3",
+          "at": 1798653953.49078,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "COORD",
+          "at": 1798653953.6334085,
+          "detail": {},
+          "kind": "PREPARE",
+          "message": "Tee30e49039: gửi VOTE_REQUEST đến P1, P2, P3"
+        },
+        {
+          "actor": "P1",
+          "at": 1798653953.7077463,
+          "detail": {},
+          "kind": "VOTE_COMMIT",
+          "message": "Tee30e49039: READY, giữ khóa và chờ quyết định"
+        },
+        {
+          "actor": "P2",
+          "at": 1798653953.766746,
+          "detail": {},
+          "kind": "VOTE_COMMIT",
+          "message": "Tee30e49039: READY, giữ khóa và chờ quyết định"
+        },
+        {
+          "actor": "P3",
+          "at": 1798653953.8653598,
+          "detail": {},
+          "kind": "VOTE_COMMIT",
+          "message": "Tee30e49039: READY, giữ khóa và chờ quyết định"
+        },
+        {
+          "actor": "COORD",
+          "at": 1798653953.9334683,
+          "detail": {},
+          "kind": "GLOBAL_COMMIT",
+          "message": "Tee30e49039: quyết định đã fsync trước khi gửi mạng"
+        },
+        {
+          "actor": "P1",
+          "at": 1798653953.9777265,
+          "detail": {},
+          "kind": "COMMIT",
+          "message": "Tee30e49039: COMMIT, số dư 1100"
+        },
+        {
+          "actor": "P2",
+          "at": 1798653954.0481315,
+          "detail": {},
+          "kind": "COMMIT",
+          "message": "Tee30e49039: COMMIT, số dư 1100"
+        },
+        {
+          "actor": "P3",
+          "at": 1798653954.136564,
+          "detail": {},
+          "kind": "COMMIT",
+          "message": "Tee30e49039: COMMIT, số dư 1100"
+        },
+        {
+          "actor": "COORD",
+          "at": 1798653955.2181976,
+          "detail": {},
+          "kind": "PREPARE",
+          "message": "Ta05217247a: gửi VOTE_REQUEST đến P1, P2, P3"
+        },
+        {
+          "actor": "P1",
+          "at": 1798653955.361848,
+          "detail": {},
+          "kind": "VOTE_COMMIT",
+          "message": "Ta05217247a: READY, giữ khóa và chờ quyết định"
+        },
+        {
+          "actor": "P2",
+          "at": 1798653955.406804,
+          "detail": {},
+          "kind": "VOTE_COMMIT",
+          "message": "Ta05217247a: READY, giữ khóa và chờ quyết định"
+        },
+        {
+          "actor": "P3",
+          "at": 1798653955.496207,
+          "detail": {},
+          "kind": "VOTE_ABORT",
+          "message": "Ta05217247a: từ chối/khóa bận"
+        },
+        {
+          "actor": "COORD",
+          "at": 1798653955.614895,
+          "detail": {},
+          "kind": "GLOBAL_ABORT",
+          "message": "Ta05217247a: quyết định đã fsync trước khi gửi mạng"
+        },
+        {
+          "actor": "P1",
+          "at": 1798653955.8089068,
+          "detail": {},
+          "kind": "ABORT",
+          "message": "Ta05217247a: ABORT, số dư 1100"
+        },
+        {
+          "actor": "P2",
+          "at": 1798653955.909767,
+          "detail": {},
+          "kind": "ABORT",
+          "message": "Ta05217247a: ABORT, số dư 1100"
+        }
+      ],
+      "links": [
+        {
+          "label": "COMMIT",
+          "source": "COORD",
+          "target": "P1"
+        },
+        {
+          "label": "COMMIT",
+          "source": "COORD",
+          "target": "P2"
+        },
+        {
+          "label": "ABORT",
+          "source": "COORD",
+          "target": "P3"
+        }
+      ],
+      "nodes": [
+        {
+          "detail": {
+            "abort_next": false,
+            "balance": 1000,
+            "role": "Coordinator",
+            "storage": "JSONL + flush + fsync",
+            "transactions": {
+              "Ta05217247a": {
+                "delta": 100,
+                "state": "ABORT"
+              },
+              "Tee30e49039": {
+                "delta": 100,
+                "state": "COMMIT"
+              }
+            },
+            "wal": [
+              {
+                "at": 1798653953.5155025,
+                "delta": 100,
+                "kind": "START",
+                "lsn": 1,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653953.8658133,
+                "decision": "COMMIT",
+                "delta": 100,
+                "kind": "DECISION",
+                "lsn": 2,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653954.3225417,
+                "delta": 100,
+                "kind": "START",
+                "lsn": 3,
+                "tx": "Ta05217247a"
+              },
+              {
+                "at": 1798653955.4968486,
+                "decision": "ABORT",
+                "delta": 100,
+                "kind": "DECISION",
+                "lsn": 4,
+                "tx": "Ta05217247a"
+              }
+            ],
+            "wal_file": "/tmp/ptit-labs-audit/wal-run/d33f63431fb145fcb9313c2127acaf72/COORD.jsonl"
+          },
+          "id": "COORD",
+          "label": "COORD",
+          "online": true
+        },
+        {
+          "detail": {
+            "abort_next": false,
+            "balance": 1100,
+            "role": "Participant",
+            "storage": "JSONL + flush + fsync",
+            "transactions": {
+              "Ta05217247a": {
+                "delta": 100,
+                "state": "ABORT"
+              },
+              "Tee30e49039": {
+                "delta": 100,
+                "state": "COMMIT"
+              }
+            },
+            "wal": [
+              {
+                "at": 1798653953.6379414,
+                "delta": 100,
+                "kind": "PREPARED",
+                "lsn": 1,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653953.9331667,
+                "balance": 1100,
+                "delta": 100,
+                "kind": "COMMIT",
+                "lsn": 2,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653955.220774,
+                "delta": 100,
+                "kind": "PREPARED",
+                "lsn": 3,
+                "tx": "Ta05217247a"
+              },
+              {
+                "at": 1798653955.61615,
+                "balance": 1100,
+                "delta": 100,
+                "kind": "ABORT",
+                "lsn": 4,
+                "tx": "Ta05217247a"
+              }
+            ],
+            "wal_file": "/tmp/ptit-labs-audit/wal-run/d33f63431fb145fcb9313c2127acaf72/P1.jsonl"
+          },
+          "id": "P1",
+          "label": "P1",
+          "online": true
+        },
+        {
+          "detail": {
+            "abort_next": false,
+            "balance": 1100,
+            "role": "Participant",
+            "storage": "JSONL + flush + fsync",
+            "transactions": {
+              "Ta05217247a": {
+                "delta": 100,
+                "state": "ABORT"
+              },
+              "Tee30e49039": {
+                "delta": 100,
+                "state": "COMMIT"
+              }
+            },
+            "wal": [
+              {
+                "at": 1798653953.7092283,
+                "delta": 100,
+                "kind": "PREPARED",
+                "lsn": 1,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653953.9795828,
+                "balance": 1100,
+                "delta": 100,
+                "kind": "COMMIT",
+                "lsn": 2,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653955.363981,
+                "delta": 100,
+                "kind": "PREPARED",
+                "lsn": 3,
+                "tx": "Ta05217247a"
+              },
+              {
+                "at": 1798653955.8101704,
+                "balance": 1100,
+                "delta": 100,
+                "kind": "ABORT",
+                "lsn": 4,
+                "tx": "Ta05217247a"
+              }
+            ],
+            "wal_file": "/tmp/ptit-labs-audit/wal-run/d33f63431fb145fcb9313c2127acaf72/P2.jsonl"
+          },
+          "id": "P2",
+          "label": "P2",
+          "online": true
+        },
+        {
+          "detail": {
+            "abort_next": false,
+            "balance": 1100,
+            "role": "Participant",
+            "storage": "JSONL + flush + fsync",
+            "transactions": {
+              "Ta05217247a": {
+                "delta": 0,
+                "state": "ABORT"
+              },
+              "Tee30e49039": {
+                "delta": 100,
+                "state": "COMMIT"
+              }
+            },
+            "wal": [
+              {
+                "at": 1798653953.768049,
+                "delta": 100,
+                "kind": "PREPARED",
+                "lsn": 1,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653954.05231,
+                "balance": 1100,
+                "delta": 100,
+                "kind": "COMMIT",
+                "lsn": 2,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653955.4089196,
+                "balance": 1100,
+                "delta": 0,
+                "kind": "ABORT",
+                "lsn": 3,
+                "tx": "Ta05217247a"
+              }
+            ],
+            "wal_file": "/tmp/ptit-labs-audit/wal-run/d33f63431fb145fcb9313c2127acaf72/P3.jsonl"
+          },
+          "id": "P3",
+          "label": "P3",
+          "online": true
+        }
+      ],
+      "result": {
+        "acknowledgements": {
+          "P1": {
+            "ack": "ABORT"
+          },
+          "P2": {
+            "ack": "ABORT"
+          },
+          "P3": {
+            "ack": "ABORT",
+            "idempotent": true
+          }
+        },
+        "decision": "ABORT",
+        "tx": "Ta05217247a",
+        "votes": {
+          "P1": "COMMIT",
+          "P2": "COMMIT",
+          "P3": "ABORT"
+        }
+      }
+    }
+  },
+  "crash": {
+    "ok": true,
+    "result": {
+      "crash_point": true,
+      "decision": "WAIT",
+      "tx": "T42cf67eb43",
+      "votes": {
+        "P1": "COMMIT",
+        "P2": "COMMIT",
+        "P3": "COMMIT"
+      }
+    },
+    "state": {
+      "events": [
+        {
+          "actor": "P1",
+          "at": 1798653953.3006694,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "P2",
+          "at": 1798653953.406399,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "P3",
+          "at": 1798653953.49078,
+          "detail": {},
+          "kind": "START",
+          "message": "Socket server sẵn sàng"
+        },
+        {
+          "actor": "P1",
+          "at": 1798653953.7077463,
+          "detail": {},
+          "kind": "VOTE_COMMIT",
+          "message": "Tee30e49039: READY, giữ khóa và chờ quyết định"
+        },
+        {
+          "actor": "P2",
+          "at": 1798653953.766746,
+          "detail": {},
+          "kind": "VOTE_COMMIT",
+          "message": "Tee30e49039: READY, giữ khóa và chờ quyết định"
+        },
+        {
+          "actor": "P3",
+          "at": 1798653953.8653598,
+          "detail": {},
+          "kind": "VOTE_COMMIT",
+          "message": "Tee30e49039: READY, giữ khóa và chờ quyết định"
+        },
+        {
+          "actor": "P1",
+          "at": 1798653953.9777265,
+          "detail": {},
+          "kind": "COMMIT",
+          "message": "Tee30e49039: COMMIT, số dư 1100"
+        },
+        {
+          "actor": "P2",
+          "at": 1798653954.0481315,
+          "detail": {},
+          "kind": "COMMIT",
+          "message": "Tee30e49039: COMMIT, số dư 1100"
+        },
+        {
+          "actor": "P3",
+          "at": 1798653954.136564,
+          "detail": {},
+          "kind": "COMMIT",
+          "message": "Tee30e49039: COMMIT, số dư 1100"
+        },
+        {
+          "actor": "P1",
+          "at": 1798653955.361848,
+          "detail": {},
+          "kind": "VOTE_COMMIT",
+          "message": "Ta05217247a: READY, giữ khóa và chờ quyết định"
+        },
+        {
+          "actor": "P2",
+          "at": 1798653955.406804,
+          "detail": {},
+          "kind": "VOTE_COMMIT",
+          "message": "Ta05217247a: READY, giữ khóa và chờ quyết định"
+        },
+        {
+          "actor": "P3",
+          "at": 1798653955.496207,
+          "detail": {},
+          "kind": "VOTE_ABORT",
+          "message": "Ta05217247a: từ chối/khóa bận"
+        },
+        {
+          "actor": "P1",
+          "at": 1798653955.8089068,
+          "detail": {},
+          "kind": "ABORT",
+          "message": "Ta05217247a: ABORT, số dư 1100"
+        },
+        {
+          "actor": "P2",
+          "at": 1798653955.909767,
+          "detail": {},
+          "kind": "ABORT",
+          "message": "Ta05217247a: ABORT, số dư 1100"
+        },
+        {
+          "actor": "P1",
+          "at": 1798653956.1224098,
+          "detail": {},
+          "kind": "VOTE_COMMIT",
+          "message": "T42cf67eb43: READY, giữ khóa và chờ quyết định"
+        },
+        {
+          "actor": "P2",
+          "at": 1798653956.2113414,
+          "detail": {},
+          "kind": "VOTE_COMMIT",
+          "message": "T42cf67eb43: READY, giữ khóa và chờ quyết định"
+        },
+        {
+          "actor": "P3",
+          "at": 1798653956.3704696,
+          "detail": {},
+          "kind": "VOTE_COMMIT",
+          "message": "T42cf67eb43: READY, giữ khóa và chờ quyết định"
+        },
+        {
+          "actor": "CONTROL",
+          "at": 1798653956.3743372,
+          "detail": {},
+          "kind": "CRASH",
+          "message": "Đã kill Coordinator sau PREPARE của T42cf67eb43; các participant vẫn READY"
+        }
+      ],
+      "links": [
+        {
+          "label": "COMMIT",
+          "source": "COORD",
+          "target": "P1"
+        },
+        {
+          "label": "COMMIT",
+          "source": "COORD",
+          "target": "P2"
+        },
+        {
+          "label": "COMMIT",
+          "source": "COORD",
+          "target": "P3"
+        }
+      ],
+      "nodes": [
+        {
+          "detail": {},
+          "id": "COORD",
+          "label": "COORD",
+          "online": false
+        },
+        {
+          "detail": {
+            "abort_next": false,
+            "balance": 1100,
+            "role": "Participant",
+            "storage": "JSONL + flush + fsync",
+            "transactions": {
+              "T42cf67eb43": {
+                "delta": 100,
+                "state": "READY"
+              },
+              "Ta05217247a": {
+                "delta": 100,
+                "state": "ABORT"
+              },
+              "Tee30e49039": {
+                "delta": 100,
+                "state": "COMMIT"
+              }
+            },
+            "wal": [
+              {
+                "at": 1798653953.6379414,
+                "delta": 100,
+                "kind": "PREPARED",
+                "lsn": 1,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653953.9331667,
+                "balance": 1100,
+                "delta": 100,
+                "kind": "COMMIT",
+                "lsn": 2,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653955.220774,
+                "delta": 100,
+                "kind": "PREPARED",
+                "lsn": 3,
+                "tx": "Ta05217247a"
+              },
+              {
+                "at": 1798653955.61615,
+                "balance": 1100,
+                "delta": 100,
+                "kind": "ABORT",
+                "lsn": 4,
+                "tx": "Ta05217247a"
+              },
+              {
+                "at": 1798653956.0797257,
+                "delta": 100,
+                "kind": "PREPARED",
+                "lsn": 5,
+                "tx": "T42cf67eb43"
+              }
+            ],
+            "wal_file": "/tmp/ptit-labs-audit/wal-run/d33f63431fb145fcb9313c2127acaf72/P1.jsonl"
+          },
+          "id": "P1",
+          "label": "P1",
+          "online": true
+        },
+        {
+          "detail": {
+            "abort_next": false,
+            "balance": 1100,
+            "role": "Participant",
+            "storage": "JSONL + flush + fsync",
+            "transactions": {
+              "T42cf67eb43": {
+                "delta": 100,
+                "state": "READY"
+              },
+              "Ta05217247a": {
+                "delta": 100,
+                "state": "ABORT"
+              },
+              "Tee30e49039": {
+                "delta": 100,
+                "state": "COMMIT"
+              }
+            },
+            "wal": [
+              {
+                "at": 1798653953.7092283,
+                "delta": 100,
+                "kind": "PREPARED",
+                "lsn": 1,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653953.9795828,
+                "balance": 1100,
+                "delta": 100,
+                "kind": "COMMIT",
+                "lsn": 2,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653955.363981,
+                "delta": 100,
+                "kind": "PREPARED",
+                "lsn": 3,
+                "tx": "Ta05217247a"
+              },
+              {
+                "at": 1798653955.8101704,
+                "balance": 1100,
+                "delta": 100,
+                "kind": "ABORT",
+                "lsn": 4,
+                "tx": "Ta05217247a"
+              },
+              {
+                "at": 1798653956.1239302,
+                "delta": 100,
+                "kind": "PREPARED",
+                "lsn": 5,
+                "tx": "T42cf67eb43"
+              }
+            ],
+            "wal_file": "/tmp/ptit-labs-audit/wal-run/d33f63431fb145fcb9313c2127acaf72/P2.jsonl"
+          },
+          "id": "P2",
+          "label": "P2",
+          "online": true
+        },
+        {
+          "detail": {
+            "abort_next": false,
+            "balance": 1100,
+            "role": "Participant",
+            "storage": "JSONL + flush + fsync",
+            "transactions": {
+              "T42cf67eb43": {
+                "delta": 100,
+                "state": "READY"
+              },
+              "Ta05217247a": {
+                "delta": 0,
+                "state": "ABORT"
+              },
+              "Tee30e49039": {
+                "delta": 100,
+                "state": "COMMIT"
+              }
+            },
+            "wal": [
+              {
+                "at": 1798653953.768049,
+                "delta": 100,
+                "kind": "PREPARED",
+                "lsn": 1,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653954.05231,
+                "balance": 1100,
+                "delta": 100,
+                "kind": "COMMIT",
+                "lsn": 2,
+                "tx": "Tee30e49039"
+              },
+              {
+                "at": 1798653955.4089196,
+                "balance": 1100,
+                "delta": 0,
+                "kind": "ABORT",
+                "lsn": 3,
+                "tx": "Ta05217247a"
+              },
+              {
+                "at": 1798653956.2129245,
+                "delta": 100,
+                "kind": "PREPARED",
+                "lsn": 4,
+                "tx": "T42cf67eb43"
+              }
+            ],
+            "wal_file": "/tmp/ptit-labs-audit/wal-run/d33f63431fb145fcb9313c2127acaf72/P3.jsonl"
+          },
+          "id": "P3",
+          "label": "P3",
+          "online": true
+        }
+      ],
+      "result": {
+        "crash_point": true,
+        "decision": "WAIT",
+        "tx": "T42cf67eb43",
+        "votes": {
+          "P1": "COMMIT",
+          "P2": "COMMIT",
+          "P3": "COMMIT"
+        }
+      }
+    }
+  },
+  "recovered": {
+    "events": [
+      {
+        "actor": "P1",
+        "at": 1798653953.3006694,
+        "detail": {},
+        "kind": "START",
+        "message": "Socket server sẵn sàng"
+      },
+      {
+        "actor": "P2",
+        "at": 1798653953.406399,
+        "detail": {},
+        "kind": "START",
+        "message": "Socket server sẵn sàng"
+      },
+      {
+        "actor": "P3",
+        "at": 1798653953.49078,
+        "detail": {},
+        "kind": "START",
+        "message": "Socket server sẵn sàng"
+      },
+      {
+        "actor": "P1",
+        "at": 1798653953.7077463,
+        "detail": {},
+        "kind": "VOTE_COMMIT",
+        "message": "Tee30e49039: READY, giữ khóa và chờ quyết định"
+      },
+      {
+        "actor": "P2",
+        "at": 1798653953.766746,
+        "detail": {},
+        "kind": "VOTE_COMMIT",
+        "message": "Tee30e49039: READY, giữ khóa và chờ quyết định"
+      },
+      {
+        "actor": "P3",
+        "at": 1798653953.8653598,
+        "detail": {},
+        "kind": "VOTE_COMMIT",
+        "message": "Tee30e49039: READY, giữ khóa và chờ quyết định"
+      },
+      {
+        "actor": "P1",
+        "at": 1798653953.9777265,
+        "detail": {},
+        "kind": "COMMIT",
+        "message": "Tee30e49039: COMMIT, số dư 1100"
+      },
+      {
+        "actor": "P2",
+        "at": 1798653954.0481315,
+        "detail": {},
+        "kind": "COMMIT",
+        "message": "Tee30e49039: COMMIT, số dư 1100"
+      },
+      {
+        "actor": "P3",
+        "at": 1798653954.136564,
+        "detail": {},
+        "kind": "COMMIT",
+        "message": "Tee30e49039: COMMIT, số dư 1100"
+      },
+      {
+        "actor": "P1",
+        "at": 1798653955.361848,
+        "detail": {},
+        "kind": "VOTE_COMMIT",
+        "message": "Ta05217247a: READY, giữ khóa và chờ quyết định"
+      },
+      {
+        "actor": "P2",
+        "at": 1798653955.406804,
+        "detail": {},
+        "kind": "VOTE_COMMIT",
+        "message": "Ta05217247a: READY, giữ khóa và chờ quyết định"
+      },
+      {
+        "actor": "P3",
+        "at": 1798653955.496207,
+        "detail": {},
+        "kind": "VOTE_ABORT",
+        "message": "Ta05217247a: từ chối/khóa bận"
+      },
+      {
+        "actor": "P1",
+        "at": 1798653955.8089068,
+        "detail": {},
+        "kind": "ABORT",
+        "message": "Ta05217247a: ABORT, số dư 1100"
+      },
+      {
+        "actor": "P2",
+        "at": 1798653955.909767,
+        "detail": {},
+        "kind": "ABORT",
+        "message": "Ta05217247a: ABORT, số dư 1100"
+      },
+      {
+        "actor": "P1",
+        "at": 1798653956.1224098,
+        "detail": {},
+        "kind": "VOTE_COMMIT",
+        "message": "T42cf67eb43: READY, giữ khóa và chờ quyết định"
+      },
+      {
+        "actor": "P2",
+        "at": 1798653956.2113414,
+        "detail": {},
+        "kind": "VOTE_COMMIT",
+        "message": "T42cf67eb43: READY, giữ khóa và chờ quyết định"
+      },
+      {
+        "actor": "P3",
+        "at": 1798653956.3704696,
+        "detail": {},
+        "kind": "VOTE_COMMIT",
+        "message": "T42cf67eb43: READY, giữ khóa và chờ quyết định"
+      },
+      {
+        "actor": "CONTROL",
+        "at": 1798653956.3743372,
+        "detail": {},
+        "kind": "CRASH",
+        "message": "Đã kill Coordinator sau PREPARE của T42cf67eb43; các participant vẫn READY"
+      },
+      {
+        "actor": "COORD",
+        "at": 1798653956.6825435,
+        "detail": {},
+        "kind": "START",
+        "message": "Socket server sẵn sàng"
+      },
+      {
+        "actor": "COORD",
+        "at": 1798653956.6828856,
+        "detail": {
+          "balance": 1000
+        },
+        "kind": "RECOVERY",
+        "message": "Đọc lại 5 bản ghi WAL"
+      },
+      {
+        "actor": "COORD",
+        "at": 1798653956.7854645,
+        "detail": {},
+        "kind": "RECOVERY_ABORT",
+        "message": "T42cf67eb43: chưa có quyết định bền vững → ABORT"
+      },
+      {
+        "actor": "P1",
+        "at": 1798653957.0683343,
+        "detail": {},
+        "kind": "ABORT",
+        "message": "T42cf67eb43: ABORT, số dư 1100"
+      },
+      {
+        "actor": "P2",
+        "at": 1798653957.1698825,
+        "detail": {},
+        "kind": "ABORT",
+        "message": "T42cf67eb43: ABORT, số dư 1100"
+      },
+      {
+        "actor": "P3",
+        "at": 1798653957.218275,
+        "detail": {},
+        "kind": "ABORT",
+        "message": "T42cf67eb43: ABORT, số dư 1100"
+      }
+    ],
+    "links": [
+      {
+        "label": "COMMIT",
+        "source": "COORD",
+        "target": "P1"
+      },
+      {
+        "label": "COMMIT",
+        "source": "COORD",
+        "target": "P2"
+      },
+      {
+        "label": "COMMIT",
+        "source": "COORD",
+        "target": "P3"
+      }
+    ],
+    "nodes": [
+      {
+        "detail": {
+          "abort_next": false,
+          "balance": 1000,
+          "role": "Coordinator",
+          "storage": "JSONL + flush + fsync",
+          "transactions": {
+            "T42cf67eb43": {
+              "delta": 100,
+              "state": "ABORT"
+            },
+            "Ta05217247a": {
+              "delta": 100,
+              "state": "ABORT"
+            },
+            "Tee30e49039": {
+              "delta": 100,
+              "state": "COMMIT"
+            }
+          },
+          "wal": [
+            {
+              "at": 1798653953.5155025,
+              "delta": 100,
+              "kind": "START",
+              "lsn": 1,
+              "tx": "Tee30e49039"
+            },
+            {
+              "at": 1798653953.8658133,
+              "decision": "COMMIT",
+              "delta": 100,
+              "kind": "DECISION",
+              "lsn": 2,
+              "tx": "Tee30e49039"
+            },
+            {
+              "at": 1798653954.3225417,
+              "delta": 100,
+              "kind": "START",
+              "lsn": 3,
+              "tx": "Ta05217247a"
+            },
+            {
+              "at": 1798653955.4968486,
+              "decision": "ABORT",
+              "delta": 100,
+              "kind": "DECISION",
+              "lsn": 4,
+              "tx": "Ta05217247a"
+            },
+            {
+              "at": 1798653956.0065184,
+              "delta": 100,
+              "kind": "START",
+              "lsn": 5,
+              "tx": "T42cf67eb43"
+            },
+            {
+              "at": 1798653956.6829078,
+              "decision": "ABORT",
+              "delta": 100,
+              "kind": "DECISION",
+              "lsn": 6,
+              "tx": "T42cf67eb43"
+            }
+          ],
+          "wal_file": "/tmp/ptit-labs-audit/wal-run/d33f63431fb145fcb9313c2127acaf72/COORD.jsonl"
+        },
+        "id": "COORD",
+        "label": "COORD",
+        "online": true
+      },
+      {
+        "detail": {
+          "abort_next": false,
+          "balance": 1100,
+          "role": "Participant",
+          "storage": "JSONL + flush + fsync",
+          "transactions": {
+            "T42cf67eb43": {
+              "delta": 100,
+              "state": "ABORT"
+            },
+            "Ta05217247a": {
+              "delta": 100,
+              "state": "ABORT"
+            },
+            "Tee30e49039": {
+              "delta": 100,
+              "state": "COMMIT"
+            }
+          },
+          "wal": [
+            {
+              "at": 1798653953.6379414,
+              "delta": 100,
+              "kind": "PREPARED",
+              "lsn": 1,
+              "tx": "Tee30e49039"
+            },
+            {
+              "at": 1798653953.9331667,
+              "balance": 1100,
+              "delta": 100,
+              "kind": "COMMIT",
+              "lsn": 2,
+              "tx": "Tee30e49039"
+            },
+            {
+              "at": 1798653955.220774,
+              "delta": 100,
+              "kind": "PREPARED",
+              "lsn": 3,
+              "tx": "Ta05217247a"
+            },
+            {
+              "at": 1798653955.61615,
+              "balance": 1100,
+              "delta": 100,
+              "kind": "ABORT",
+              "lsn": 4,
+              "tx": "Ta05217247a"
+            },
+            {
+              "at": 1798653956.0797257,
+              "delta": 100,
+              "kind": "PREPARED",
+              "lsn": 5,
+              "tx": "T42cf67eb43"
+            },
+            {
+              "at": 1798653957.0113096,
+              "balance": 1100,
+              "delta": 100,
+              "kind": "ABORT",
+              "lsn": 6,
+              "tx": "T42cf67eb43"
+            }
+          ],
+          "wal_file": "/tmp/ptit-labs-audit/wal-run/d33f63431fb145fcb9313c2127acaf72/P1.jsonl"
+        },
+        "id": "P1",
+        "label": "P1",
+        "online": true
+      },
+      {
+        "detail": {
+          "abort_next": false,
+          "balance": 1100,
+          "role": "Participant",
+          "storage": "JSONL + flush + fsync",
+          "transactions": {
+            "T42cf67eb43": {
+              "delta": 100,
+              "state": "ABORT"
+            },
+            "Ta05217247a": {
+              "delta": 100,
+              "state": "ABORT"
+            },
+            "Tee30e49039": {
+              "delta": 100,
+              "state": "COMMIT"
+            }
+          },
+          "wal": [
+            {
+              "at": 1798653953.7092283,
+              "delta": 100,
+              "kind": "PREPARED",
+              "lsn": 1,
+              "tx": "Tee30e49039"
+            },
+            {
+              "at": 1798653953.9795828,
+              "balance": 1100,
+              "delta": 100,
+              "kind": "COMMIT",
+              "lsn": 2,
+              "tx": "Tee30e49039"
+            },
+            {
+              "at": 1798653955.363981,
+              "delta": 100,
+              "kind": "PREPARED",
+              "lsn": 3,
+              "tx": "Ta05217247a"
+            },
+            {
+              "at": 1798653955.8101704,
+              "balance": 1100,
+              "delta": 100,
+              "kind": "ABORT",
+              "lsn": 4,
+              "tx": "Ta05217247a"
+            },
+            {
+              "at": 1798653956.1239302,
+              "delta": 100,
+              "kind": "PREPARED",
+              "lsn": 5,
+              "tx": "T42cf67eb43"
+            },
+            {
+              "at": 1798653957.1189847,
+              "balance": 1100,
+              "delta": 100,
+              "kind": "ABORT",
+              "lsn": 6,
+              "tx": "T42cf67eb43"
+            }
+          ],
+          "wal_file": "/tmp/ptit-labs-audit/wal-run/d33f63431fb145fcb9313c2127acaf72/P2.jsonl"
+        },
+        "id": "P2",
+        "label": "P2",
+        "online": true
+      },
+      {
+        "detail": {
+          "abort_next": false,
+          "balance": 1100,
+          "role": "Participant",
+          "storage": "JSONL + flush + fsync",
+          "transactions": {
+            "T42cf67eb43": {
+              "delta": 100,
+              "state": "ABORT"
+            },
+            "Ta05217247a": {
+              "delta": 0,
+              "state": "ABORT"
+            },
+            "Tee30e49039": {
+              "delta": 100,
+              "state": "COMMIT"
+            }
+          },
+          "wal": [
+            {
+              "at": 1798653953.768049,
+              "delta": 100,
+              "kind": "PREPARED",
+              "lsn": 1,
+              "tx": "Tee30e49039"
+            },
+            {
+              "at": 1798653954.05231,
+              "balance": 1100,
+              "delta": 100,
+              "kind": "COMMIT",
+              "lsn": 2,
+              "tx": "Tee30e49039"
+            },
+            {
+              "at": 1798653955.4089196,
+              "balance": 1100,
+              "delta": 0,
+              "kind": "ABORT",
+              "lsn": 3,
+              "tx": "Ta05217247a"
+            },
+            {
+              "at": 1798653956.2129245,
+              "delta": 100,
+              "kind": "PREPARED",
+              "lsn": 4,
+              "tx": "T42cf67eb43"
+            },
+            {
+              "at": 1798653957.1457,
+              "balance": 1100,
+              "delta": 100,
+              "kind": "ABORT",
+              "lsn": 5,
+              "tx": "T42cf67eb43"
+            }
+          ],
+          "wal_file": "/tmp/ptit-labs-audit/wal-run/d33f63431fb145fcb9313c2127acaf72/P3.jsonl"
+        },
+        "id": "P3",
+        "label": "P3",
+        "online": true
+      }
+    ],
+    "result": {
+      "message": "Coordinator đọc WAL và gửi lại quyết định; giao dịch chưa có quyết định được ABORT."
+    }
+  }
+}
